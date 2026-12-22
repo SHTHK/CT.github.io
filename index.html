@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABYSS LIVE // Eldritch VTuber Archive</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', '"Noto Sans KR"', 'sans-serif'],
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            abyss: {
+              bg: '#070911',
+              surface: '#0e1322',
+              card: '#12182b',
+              border: '#232c47',
+              text: '#e2e8f0',
+              muted: '#8896b3',
+              cyan: '#22d3ee',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #070911;
+      color: #e2e8f0;
+      background-image:
+        radial-gradient(circle at 20% 12%, rgba(34, 211, 238, 0.1), transparent 40%),
+        linear-gradient(to bottom, rgba(7, 9, 17, 0.72), #070911 58%);
+    }
+
+    .vtuber-grid-bg {
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(12px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-modal-pop {
+      animation: modalPop 0.25s ease-out forwards;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070911;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #283454;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b4d7a;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans selection:bg-abyss-cyan/30 selection:text-white pb-24 overflow-x-hidden">
+
+  <div id="app">
+    <!-- Hero Header -->
+    <header class="relative border-b border-abyss-border vtuber-grid-bg overflow-hidden">
+      <div class="max-w-[1440px] mx-auto px-6 py-16 md:py-24 relative z-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-abyss-surface/90 border border-abyss-cyan/35 text-abyss-cyan text-xs font-display tracking-widest uppercase mb-6">
+          <span class="w-2 h-2 rounded-full bg-abyss-cyan animate-pulse"></span>
+          Eldritch VTuber Lineup
+        </div>
+        <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white">
+          ABYSS <span class="text-abyss-cyan">BROADCAST</span>
+        </h1>
+        <p class="mt-4 max-w-2xl text-abyss-muted text-sm md:text-base leading-relaxed">
+          streamer archive
+        </p>
+      </div>
+    </header>
+
+    <!-- Character Grid -->
+    <main class="max-w-[1440px] mx-auto px-6 pt-12">
+      <div id="main-content" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </main>
+  </div>
+
+  <!-- Fullscreen Modal -->
+  <div id="modal-container" class="hidden fixed inset-0 z-50 bg-abyss-bg/95 backdrop-blur-md overflow-y-auto"></div>
+
+  <script>
+    const CHARACTERS = [
+      {
+        id: 1,
+        name: '크툴루',
+        emoji: '🐙',
+        gender: '여',
+        tag: 'SLEEP & ASMR',
+        personality: '나태하고 느긋한 잠꾸러기. 무심할 때가 많다. 엉뚱한 면이 있는 순둥이기도 하다.',
+        appearance: '155cm. 작은 드래곤 날개와 촉수 꼬리가 달려있다.',
+        features: '방송에서 하는 말이 예술적 영감을 줘서, 시청자 중에 예술가가 유독 많다. 하스터가 시비를 걸면 가볍게 넘겨서 하스터를 약오르게 만든다.',
+        content: '수면 방송, ASMR',
+        fandom: '방송을 틀어놓고 같이 자다가, 깨어나서 꿈에서 본 것을 그림이나 곡으로 만들어내는 경우가 많다. 시청자 창작물 퀄리티가 수상할 정도로 높다.',
+        listImage: 'cthulhu_tn.webp',
+        profileImage: 'cthulhu_full.webp'
+      },
+      {
+        id: 2,
+        name: '니알라토텝',
+        emoji: '🌀',
+        gender: '남/여',
+        tag: 'CHAOS COLLAB',
+        personality: '우아하지만 완전히 종잡을 수 없고 제멋대로. 흥미와 기분에 따라 행동한다. 능글맞고 장난스럽다. 놀래키면 시큰둥해지니 놀래키려는 시도는 하지 말자.',
+        appearance: '여성 모습과 남성의 모습이 다르다. 여성은 165cm, 남성은 185cm.',
+        features: '신도를 모으기보단 재미있어 보여서 데뷔했다. 합방이 더 재미있다며 합방을 자주 한다. 시청자들이 뭘 원하는지 단번에 파악하고 주의를 끄는 재주가 있다.',
+        content: '모든 컨텐츠를 기분 따라',
+        fandom: '주로 도파민 중독자나 밈 제작자들이 시청한다. 오늘은 여자 쪽이 나올 것인가, 남자 쪽이 나올 것인가로 내기를 하기도 한다.',
+        listImage: 'nyarlathotep_tn.webp',
+        profileImage: 'nyarlathotep_f.webp',
+        altProfileImage: 'nyarlathotep_m.webp'
+      },
+      {
+        id: 3,
+        name: '하스터',
+        emoji: '🎭',
+        gender: '남',
+        tag: 'DRAMA & CINEMA',
+        personality: '자존심이 높고, 허세를 부리는 면이 없잖아 있다. 은근 감정적이고 허당기가 있기도.',
+        appearance: '190cm. 가면의 반쪽은 웃는 얼굴, 나머지 반쪽은 우는 얼굴이다.',
+        features: '평소에는 품위 있고 매너 좋은 연극 배우 같은 말투를 쓰지만, 감정이 격해지면 본성이 튀어나온다. 예술적 감수성이 풍부해서 시청자 사연에 몰입해 혼자 울먹이기도 한다. 크툴루에게는 괜히 잔소리를 하고 시비를 건다.',
+        content: '고전 문학 낭독, 영화 분석 및 리뷰. 가끔 시청자의 사연을 받아서 연기를 곁들여 실감나게 잃어준다.',
+        fandom: '주로 연극·문학·영화 오타쿠들이 시청한다. 유독 고인물 시청자들이 많다. 고전 문학 낭독 방송의 시청수를 늘려주기 위해 항상 단결한다.',
+        listImage: 'hastur_tn.webp',
+        profileImage: 'hastur_full.webp'
+      },
+      {
+        id: 4,
+        name: '요그',
+        emoji: '🕒',
+        gender: '여',
+        tag: 'TAROT & TALK',
+        personality: '명랑하고 온화한 치유계 소녀. 포용력이 있고 사교력이 좋다.',
+        appearance: '160cm. 머리띠에 달려있는 시계는 현실 시간과 불일치하다.',
+        features: "소토스와 합체하면 '요고소토스'가 된다. 즉, 요그와 소토스는 떨어져 있으나 동일 인물이다. 과거와 미래를 전부 알고 있다. 이를 이용하여 시청자들의 점을 봐주기도 하며, 신통하기로 소문났다. 소토스가 직구를 날리면 요그가 낙천적으로 넘기는 역할을 맡는다.",
+        content: '토킹&상담, 시청자 타로 봐주기',
+        fandom: '주로 상담·위로가 필요한 사람들이나 타로·별자리 애호가들이 시청한다. 다들 다정하고 온화한 분위기. 요그를 상당히 신뢰한다.',
+        listImage: 'yog_tn.webp',
+        profileImage: 'yog_full.webp'
+      },
+      {
+        id: 5,
+        name: '소토스',
+        emoji: '🕘',
+        gender: '여',
+        tag: 'TAROT & TALK',
+        personality: '요그와는 달리 직설적이고 시니컬하다. 은근히 호기심이 많다. 솔직해서 가끔은 뼈아픈 말을 하기도 한다.',
+        appearance: '160cm. 머리핀에 달려있는 시계는 멈춰있다.',
+        features: '모든 차원과 공간을 볼 수 있다. 요그와 항상 합방을 하며, 가끔 합체를 하여 나타나기도 한다. 요그와 취향이 정반대. 가끔 공간 너머를 보며 자세가 안 좋은 시청자를 저격한다.',
+        content: '요그와 동일',
+        fandom: '주로 냉소적 유머를 즐기거나빠른 전개·직설 화법을 선호하는 사람들이 시청한다. 소토스의 무표정을 깨뜨리기 위해 온갖 농담이나 서프라이즈를 가져온다.',
+        listImage: 'sothoth_tn.webp',
+        profileImage: 'sothoth_full.webp'
+      },
+      {
+        id: 6,
+        name: '요그소토스',
+        emoji: '🕛',
+        gender: '여',
+        tag: 'TAROT & TALK',
+        personality: '차분하고 우아하다. 친절함은 물론 청순함도 갖춘 숙녀.',
+        appearance: '165cm. 머리띠에 달려있는 시계는 현실 시간과 일치한다.',
+        features: '가끔 나타나는 요그와 소토스의 완전한 형태. 모든 시공간을 꿰뚫어보고 있다. 방송상으론 요그, 소토스와 다른 인물이 연기하는 것이라고 알려져 있다. 즉, 사람들은 총 3명의 인물이 있는 것으로 알고 있다. 가끔 요그만의 특징, 소토스만의 특징이 튀어나온다.',
+        content: '요그&소토스와 동일',
+        fandom: '주로 누나 속성 캐릭터를 좋아하는 사람들이 시청한다. 채팅이 활발하다. 요그와 소토스의 방송은 보지 않지만 요그소토스의 방송만 보는 시청자도 존재한다.',
+        listImage: 'yogsothoth_tn.webp',
+        profileImage: 'yogsothoth_full.webp'
+      },
+      {
+        id: 7,
+        name: '노덴스',
+        emoji: '🐚',
+        gender: '남',
+        tag: 'FPS & HUNT',
+        personality: '어른미 있고 시원시원한 아저씨 스타일. 뒤끝이 없으며 장난기있다. 장난 뒤에는 다정함이 숨겨져 있다.',
+        appearance: '188cm. 왼팔은 의수다.',
+        features: '니알라토텝이 거짓말을 너무 많이 해서 항상 가볍게 지적한다. 니알라토텝의 채팅창에 가끔 등판하기도 한다. 본인은 장난을 좋아하지만 거짓말은 치지 않는다. fps게임 실력은 매우 뛰어나나, 최신 인터넷 밈이나 줄임말을 잘 몰라서 시청자들에게 자주 물어본다.',
+        content: 'fps 게임(특히 사냥 요소가 있는 것), 시청자 사연 낭독',
+        fandom: '주로 아저씨를 좋아하는 팬덤들이 시청한다. fps·사냥 게임을 좋아하는 시청자들이 시청하기도 한다. 노덴스의 아저씨 개그에 장난으로 정색하는 것이 팬덤 문화. 노덴스가 유행어를 물어보면 늙은이라고 놀린다.',
+        listImage: 'nodens_tn.webp',
+        profileImage: 'nodens_full.webp'
+      },
+      {
+        id: 8,
+        name: '쇼고스',
+        emoji: '없음',
+        gender: '남',
+        tag: 'STAFF',
+        personality: '성실한 잔소리꾼. 까칠하지만 인내심과 책임감을 갖추고 있다. 매우 현실적이다.',
+        appearance: '신화 속 존재치고는 평범하게 생겼다. 일부러 그렇게 변신한듯 하다.',
+        features: '일 중독. 늘 일 때문에 피곤하지만, 스스로 회사의 노예를 자처한다. 회사의 매니저, 장비 관리 등 모든 일을 맡고 있다. 방송에 출연하진 않으나 멤버들이 방송 사고를 칠 때마다 화면 밖에서 시청자들에게 사과를 하는 목소리가 송출 된다. 시청자들 사이에서는 사실상 목소리만 등장하는 정규 멤버 취급 당한다. 어떤 장비든, 장비를 다루는 능력이 매우 뛰어나다.',
+        content: '방송 하지 않음',
+        fandom: '개인 방송이 없어도 소수의 팬들이 있다. 공지글·클립 속 목소리만으로 소비가 이루어진다.',
+        listImage: 'shoggoth_tn.webp',
+        profileImage: 'shoggoth_full.webp'
+      }
+    ];
+
+    let isAltForm = false;
+
+    function renderCharacterCard(char) {
+      const emojiBadge = char.emoji && char.emoji !== '없음'
+        ? `<span class="text-xl leading-none">${char.emoji}</span>`
+        : `<span class="text-[11px] font-display px-2 py-0.5 rounded bg-white/10 text-abyss-muted">STAFF</span>`;
+
+      return `
+        <article
+          onclick="openModal(${char.id})"
+          class="group cursor-pointer rounded-2xl bg-abyss-card/90 border border-abyss-border hover:border-abyss-cyan/50 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col shadow-lg"
+        >
+          <div class="relative aspect-square w-full overflow-hidden bg-abyss-surface border-b border-abyss-border">
+            <img
+              src="${char.listImage}"
+              alt="${char.name}"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-abyss-bg/80 backdrop-blur border border-white/15 text-[10px] font-display tracking-wider text-white">
+              ${char.tag}
+            </div>
+          </div>
+
+          <div class="p-4 flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display text-lg font-bold text-white group-hover:text-abyss-cyan transition-colors">${char.name}</h2>
+              <p class="text-xs text-abyss-muted line-clamp-1 mt-0.5">${char.content}</p>
+            </div>
+            ${emojiBadge}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderMain() {
+      const mainContent = document.getElementById('main-content');
+      mainContent.innerHTML = CHARACTERS.map(renderCharacterCard).join('');
+    }
+
+    function toggleAnotherForm(id) {
+      const char = CHARACTERS.find(c => c.id === id);
+      if (!char || !char.altProfileImage) return;
+
+      isAltForm = !isAltForm;
+      const imgEl = document.getElementById('modal-char-img');
+      const labelEl = document.getElementById('alt-form-btn-text');
+
+      imgEl.style.opacity = '0';
+      setTimeout(() => {
+        imgEl.src = isAltForm ? char.altProfileImage : char.profileImage;
+        labelEl.textContent = isAltForm ? 'Original Form' : 'Another Form';
+        imgEl.style.opacity = '1';
+      }, 180);
+    }
+
+    function openModal(id, pushHistory = true) {
+      const char = CHARACTERS.find(c => c.id === id);
+      if (!char) return;
+
+      isAltForm = false;
+      if (pushHistory) {
+        history.pushState({ modalOpen: true, id }, '', `#character-${id}`);
+      }
+
+      const anotherFormBtn = char.altProfileImage ? `
+        <button
+          onclick="toggleAnotherForm(${char.id})"
+          class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-abyss-bg/90 backdrop-blur border border-abyss-cyan/60 text-white text-xs font-display tracking-widest uppercase hover:bg-abyss-cyan/15 transition cursor-pointer shadow-xl"
+        >
+          <i data-lucide="sparkles" class="w-4 h-4 text-abyss-cyan"></i>
+          <span id="alt-form-btn-text">Another Form</span>
+        </button>
+      ` : '';
+
+      const container = document.getElementById('modal-container');
+      container.innerHTML = `
+        <div class="min-h-screen flex flex-col lg:flex-row animate-modal-pop">
+          <!-- Left Visual Panel -->
+          <div class="relative w-full lg:w-[46%] shrink-0 bg-abyss-surface border-b lg:border-b-0 lg:border-r border-abyss-border lg:sticky lg:top-0 lg:h-screen flex items-center justify-center p-6">
+            <img
+              id="modal-char-img"
+              src="${char.profileImage}"
+              alt="${char.name}"
+              class="max-h-[78vh] lg:max-h-[92vh] w-auto object-contain rounded-xl transition-opacity duration-200"
+            />
+            ${anotherFormBtn}
+          </div>
+
+          <!-- Right Profile Panel -->
+          <div class="flex-1 p-7 sm:p-12 lg:p-16 relative">
+            <button
+              onclick="closeModalWithHistory()"
+              aria-label="닫기"
+              class="fixed top-6 right-6 z-50 w-11 h-11 rounded-full bg-abyss-card border border-abyss-border text-abyss-muted hover:text-white hover:border-abyss-cyan flex items-center justify-center transition cursor-pointer"
+            >
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="mb-8 pr-12">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-display text-abyss-cyan mb-4">
+                ${char.tag}
+              </div>
+              <h2 class="font-display text-4xl sm:text-6xl font-bold text-white flex items-center gap-3">
+                <span>${char.name}</span>
+                ${char.emoji && char.emoji !== '없음' ? `<span class="text-3xl sm:text-5xl">${char.emoji}</span>` : ''}
+              </h2>
+            </div>
+
+            <!-- Meta Strip -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+              <div class="p-4 rounded-xl bg-abyss-card border border-abyss-border">
+                <p class="text-[11px] font-display uppercase tracking-widest text-abyss-muted mb-1">상징 이모지</p>
+                <p class="text-base font-medium text-white">${char.emoji}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-abyss-card border border-abyss-border">
+                <p class="text-[11px] font-display uppercase tracking-widest text-abyss-muted mb-1">성별</p>
+                <p class="text-base font-medium text-white">${char.gender}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-abyss-card border border-abyss-border">
+                <p class="text-[11px] font-display uppercase tracking-widest text-abyss-muted mb-1">방송 주컨텐츠</p>
+                <p class="text-base font-medium text-white">${char.content}</p>
+              </div>
+            </div>
+
+            <!-- Profile Sections (말투 항목 제외, 대표 컬러 통일) -->
+            <div class="space-y-6 max-w-3xl">
+              <section class="p-5 rounded-2xl bg-abyss-card/70 border border-abyss-border">
+                <h3 class="text-xs font-display uppercase tracking-widest text-abyss-muted mb-2">성격</h3>
+                <p class="text-sm sm:text-base leading-relaxed whitespace-pre-line text-abyss-text">${char.personality}</p>
+              </section>
+
+              <section class="p-5 rounded-2xl bg-abyss-card/70 border border-abyss-border">
+                <h3 class="text-xs font-display uppercase tracking-widest text-abyss-muted mb-2">외관</h3>
+                <p class="text-sm sm:text-base leading-relaxed whitespace-pre-line text-abyss-text">${char.appearance}</p>
+              </section>
+
+              <section class="p-5 rounded-2xl bg-abyss-card/70 border border-abyss-border">
+                <h3 class="text-xs font-display uppercase tracking-widest text-abyss-muted mb-2">특징</h3>
+                <p class="text-sm sm:text-base leading-relaxed whitespace-pre-line text-abyss-text">${char.features}</p>
+              </section>
+
+              <section class="p-5 rounded-2xl bg-abyss-card/70 border border-abyss-border">
+                <h3 class="text-xs font-display uppercase tracking-widest text-abyss-muted mb-2">팬덤 특징</h3>
+                <p class="text-sm sm:text-base leading-relaxed whitespace-pre-line text-abyss-text">${char.fandom}</p>
+              </section>
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      const container = document.getElementById('modal-container');
+      container.classList.add('hidden');
+      container.innerHTML = '';
+      document.body.style.overflow = 'unset';
+    }
+
+    function closeModalWithHistory() {
+      closeModal();
+      if (history.state && history.state.modalOpen) {
+        history.back();
+      } else {
+        history.pushState('', document.title, window.location.pathname + window.location.search);
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      if (window.location.hash.startsWith('#character-')) {
+        const id = parseInt(window.location.hash.replace('#character-', ''), 10);
+        if (!Number.isNaN(id)) openModal(id, false);
+      } else {
+        closeModal();
+      }
+    });
+
+    window.addEventListener('load', () => {
+      if (window.location.hash.startsWith('#character-')) {
+        const id = parseInt(window.location.hash.replace('#character-', ''), 10);
+        if (!Number.isNaN(id)) {
+          openModal(id, false);
+          history.replaceState({ modalOpen: true, id }, '', `#character-${id}`);
+        }
+      }
+    });
+
+    renderMain();
+  </script>
+</body>
+</html>
