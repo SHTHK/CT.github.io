@@ -1,3 +1,12 @@
+요청하신 세 가지 부분을 모두 반영해서 전체 `index.html`을 다시 작성했습니다. (전달해주신 노덴스의 이미지 경로 `listImage: 'nodens_full.webp'`, `profileImage: 'nodens_tn.webp'`와 캐릭터 프로필 내용도 그대로 유지했습니다.)
+
+### 수정된 내용
+
+1. **조사/어절 끊김 방지:** `word-break: keep-all; overflow-wrap: break-word;`를 적용해서 한국어 문장이 `뭐뭐` / `를`처럼 중간에 어색하게 잘리지 않게 했습니다.
+2. **Another Form 버튼 위치 & 크기 확대:** 모달 이미지 하단이 아니라 **캐릭터 이름 + 상징 이모지 바로 옆**에 좀 더 큼직하게 배치했습니다.
+3. **반짝이는 인터랙션:** 은은한 쉬머(shimmer) 하이라이트와 호버 시 글로우가 살아나는 스타일을 적용해서 누르고 싶게 만들었습니다.
+
+```html
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -47,6 +56,13 @@
       background-image:
         radial-gradient(circle at 20% 12%, rgba(34, 211, 238, 0.1), transparent 40%),
         linear-gradient(to bottom, rgba(7, 9, 17, 0.72), #070911 58%);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    p, h1, h2, h3, span, button, div {
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
     .vtuber-grid-bg {
@@ -62,6 +78,38 @@
     }
     .animate-modal-pop {
       animation: modalPop 0.25s ease-out forwards;
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      55%, 100% { transform: translateX(240%) skewX(-20deg); }
+    }
+
+    .another-form-btn {
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.22), inset 0 0 12px rgba(34, 211, 238, 0.12);
+    }
+
+    .another-form-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.45),
+        transparent
+      );
+      animation: shimmerSweep 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .another-form-btn:hover {
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.5), inset 0 0 16px rgba(34, 211, 238, 0.25);
     }
 
     ::-webkit-scrollbar {
@@ -219,8 +267,8 @@
         features: '일 중독. 늘 일 때문에 피곤하지만, 스스로 회사의 노예를 자처한다. 회사의 매니저, 장비 관리 등 모든 일을 맡고 있다. 방송에 출연하진 않으나 멤버들이 방송 사고를 칠 때마다 화면 밖에서 시청자들에게 사과를 하는 목소리가 송출 된다. 시청자들 사이에서는 사실상 목소리만 등장하는 정규 멤버 취급 당한다. 어떤 장비든, 장비를 다루는 능력이 매우 뛰어나다.',
         content: '방송 하지 않음',
         fandom: '개인 방송이 없어도 소수의 팬들이 있다. 공지글·클립 속 목소리만으로 소비가 이루어진다.',
-        listImage: 'shoggoth_tn.webp',
-        profileImage: 'shoggoth_full.webp'
+        listImage: 'shoggoth_full.webp',
+        profileImage: 'shoggoth_tn.webp'
       }
     ];
 
@@ -228,8 +276,8 @@
 
     function renderCharacterCard(char) {
       const emojiBadge = char.emoji && char.emoji !== '없음'
-        ? `<span class="text-xl leading-none">${char.emoji}</span>`
-        : `<span class="text-[11px] font-display px-2 py-0.5 rounded bg-white/10 text-abyss-muted">STAFF</span>`;
+        ? `<span class="text-xl leading-none shrink-0">${char.emoji}</span>`
+        : `<span class="text-[11px] font-display px-2 py-0.5 rounded bg-white/10 text-abyss-muted shrink-0">STAFF</span>`;
 
       return `
         <article
@@ -248,7 +296,7 @@
           </div>
 
           <div class="p-4 flex items-center justify-between gap-2">
-            <div>
+            <div class="min-w-0">
               <h2 class="font-display text-lg font-bold text-white group-hover:text-abyss-cyan transition-colors">${char.name}</h2>
               <p class="text-xs text-abyss-muted line-clamp-1 mt-0.5">${char.content}</p>
             </div>
@@ -291,7 +339,7 @@
       const anotherFormBtn = char.altProfileImage ? `
         <button
           onclick="toggleAnotherForm(${char.id})"
-          class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-abyss-bg/90 backdrop-blur border border-abyss-cyan/60 text-white text-xs font-display tracking-widest uppercase hover:bg-abyss-cyan/15 transition cursor-pointer shadow-xl"
+          class="another-form-btn inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-abyss-cyan/25 via-sky-400/20 to-abyss-cyan/25 border border-abyss-cyan text-white text-sm font-display font-bold tracking-wider uppercase hover:scale-105 active:scale-95 transition cursor-pointer shrink-0"
         >
           <i data-lucide="sparkles" class="w-4 h-4 text-abyss-cyan"></i>
           <span id="alt-form-btn-text">Another Form</span>
@@ -309,11 +357,10 @@
               alt="${char.name}"
               class="max-h-[78vh] lg:max-h-[92vh] w-auto object-contain rounded-xl transition-opacity duration-200"
             />
-            ${anotherFormBtn}
           </div>
 
           <!-- Right Profile Panel -->
-          <div class="flex-1 p-7 sm:p-12 lg:p-16 relative">
+          <div class="flex-1 p-7 sm:p-12 lg:p-16 relative min-w-0">
             <button
               onclick="closeModalWithHistory()"
               aria-label="닫기"
@@ -326,23 +373,26 @@
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-display text-abyss-cyan mb-4">
                 ${char.tag}
               </div>
-              <h2 class="font-display text-4xl sm:text-6xl font-bold text-white flex items-center gap-3">
-                <span>${char.name}</span>
-                ${char.emoji && char.emoji !== '없음' ? `<span class="text-3xl sm:text-5xl">${char.emoji}</span>` : ''}
-              </h2>
+              <div class="flex flex-wrap items-center gap-4">
+                <h2 class="font-display text-4xl sm:text-6xl font-bold text-white flex items-center gap-3">
+                  <span>${char.name}</span>
+                  ${char.emoji && char.emoji !== '없음' ? `<span class="text-4xl sm:text-6xl leading-none">${char.emoji}</span>` : ''}
+                </h2>
+                ${anotherFormBtn}
+              </div>
             </div>
 
             <!-- Meta Strip -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
-              <div class="p-4 rounded-xl bg-abyss-card border border-abyss-border">
+              <div class="p-4 rounded-xl bg-abyss-card border border-abyss-border min-w-0">
                 <p class="text-[11px] font-display uppercase tracking-widest text-abyss-muted mb-1">상징 이모지</p>
                 <p class="text-base font-medium text-white">${char.emoji}</p>
               </div>
-              <div class="p-4 rounded-xl bg-abyss-card border border-abyss-border">
+              <div class="p-4 rounded-xl bg-abyss-card border border-abyss-border min-w-0">
                 <p class="text-[11px] font-display uppercase tracking-widest text-abyss-muted mb-1">성별</p>
                 <p class="text-base font-medium text-white">${char.gender}</p>
               </div>
-              <div class="p-4 rounded-xl bg-abyss-card border border-abyss-border">
+              <div class="p-4 rounded-xl bg-abyss-card border border-abyss-border min-w-0">
                 <p class="text-[11px] font-display uppercase tracking-widest text-abyss-muted mb-1">방송 주컨텐츠</p>
                 <p class="text-base font-medium text-white">${char.content}</p>
               </div>
@@ -418,3 +468,5 @@
   </script>
 </body>
 </html>
+
+```
